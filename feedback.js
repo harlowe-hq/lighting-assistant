@@ -34,7 +34,7 @@
       lines.push($('steps').children[1].textContent);
       if ($('reflect').checked) lines.push('Reflector in diagram');
     }
-    if (!other) lines.push(useDepth && depth ? 'Depth on' : 'Flat view', ...lamps.map(describeLight));
+    if (!other) lines.push(layerLabel(), ...lamps.map(describeLight));
     setup = lines.join('\n');
 
     $('feedbackPicture').hidden = diagram || !originalPixels;

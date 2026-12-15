@@ -214,6 +214,9 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0;
 #powerPane{display:flex;flex-direction:column}
 #powerPane .target{order:3;margin-top:10px}
 #flatNote{order:4}
+#refinement{order:5;margin-top:8px;font-size:13px;color:var(--muted)}
+#refineDepth{min-height:40px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#refineDepth:disabled{opacity:1;color:var(--muted);text-decoration:none}
 #powerPane .group:first-of-type{margin-top:0}
 #adjustments{margin-bottom:16px}
 .paramhead h3,.positionhead h3,label,.brightness,output{font-size:16px}

@@ -16,7 +16,9 @@ To report an issue publicly, use **Open draft on GitHub**. This passes the note 
 
 Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local preview](http://127.0.0.1:8000/). No build step or API key is needed.
 
-Sample depth maps ship with the page. Selecting a local image loads the depth model from this site and processes the image in a browser worker. The app does not upload the image.
+Sample depth maps ship with the page. On a personal photo, **Quick preview** estimates the subject from color boundaries and position on the device. You can adjust both light targets immediately. A busy background or a subject at the edge may confuse the estimate.
+
+For more detail, choose **Refine depth** under **Light target**. This downloads about 25 MB once and runs depth estimation in a browser worker. You can keep editing during the download. Later photos in this tab reuse the loaded model. The app does not upload your photos.
 
 ## Credits
 

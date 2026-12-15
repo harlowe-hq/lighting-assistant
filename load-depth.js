@@ -1,4 +1,4 @@
-// Load the local depth engine only after a photo is selected.
+// Load the local depth engine only when the user requests refinement.
 let modelScript;
 window.estimateDepth = async function startDepth(canvas){
   if (!modelScript) modelScript = new Promise((resolve, reject) => {

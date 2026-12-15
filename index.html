@@ -119,7 +119,11 @@
         <button id="subject">Subject</button><button id="background">Background</button>
       </div>
     </div>
-    <p id="flatNote" hidden>Flat view applies light to the whole photo. Layer targeting requires depth.</p>
+    <div id="refinement" hidden>
+      <p>Quick preview estimates the subject from photo edges and color.</p>
+      <button id="refineDepth" type="button">Refine depth · 25 MB</button>
+    </div>
+    <p id="flatNote" hidden>Flat view lights the whole photo. Turn layers back on to target the subject or background.</p>
     <div class="group">
       <label for="distance"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-ruler" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 4h14a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-7a1 1 0 0 0 -1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1" />   <path d="M4 8l2 0" />   <path d="M4 12l3 0" />   <path d="M4 16l2 0" />   <path d="M8 4l0 2" />   <path d="M12 4l0 3" />   <path d="M16 4l0 2" /> </svg><span id="distanceLabel">Distance to subject</span><output id="distanceVal" for="distance"></output></label>
       <input type="range" id="distance" min="0.3" max="5" value="1" step="0.1">
@@ -225,7 +229,8 @@
 <h3>Build your setup</h3>
 <p>Choose Add light to place a new light. You can use the same model more than once. Select a light to adjust it, swap the model or remove it. The switch turns a light off without losing its settings. Reset restores the starting light. Mark lights you already own to leave them out of the shopping list. Select the scene name on the photo to change samples.</p>
 <h3>Aim each light</h3>
-<p>A pin marks where the beam lands. Drag it or select a light and click the photo. The small triangle shows which side the light comes from. Choose Subject or Background to favor that layer. If the estimated depth looks wrong, click Depth on to switch to Flat view.</p>
+<p>A pin marks where the beam lands. Drag it or select a light and click the photo. The small triangle shows which side the light comes from. Choose Subject or Background to favor that layer. Tap Quick preview or Depth on to switch to Flat view.</p>
+<p>Quick preview uses color edges and position to estimate the subject. For more detail, choose Refine depth under Light target. The first download is about 25 MB. You can keep adjusting lights while it loads. Later photos in this tab reuse the model.</p>
 <p>Open Position to adjust angles, or Color for temperature and hue. Set the distance from the light to its target. In the preview, a closer light produces a brighter, smaller pool of light. With both angles at 0°, the light faces the subject from the camera. Move it left or right with Horizontal angle, and below or above with Vertical angle.</p>
 <h3>Adjust the beam and color</h3>
 <p>Beam angle assumes the compatible zoom lens is fitted. Preview spread only changes the simulated coverage. RGB previews show relative color. Boost returns to the previous brightness after 30 seconds. Pocket Flash uses its continuous LED only.</p>

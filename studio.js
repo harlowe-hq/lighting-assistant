@@ -27,6 +27,7 @@ const scenes={
 };
 let lamps=defaults(), active=0, view='lit', showPins=true, cut=50, peek=false;
 let originalPixels, rendered, depth, useDepth=true, requestId=0, generation=0, nextFrame=0, toastTimer;
+let autoRefine=false, uploadReveal;
 const pressed=(id,value)=>$(id).setAttribute('aria-pressed',String(value));
 const sliders=['distance','azimuth','elevation','bright','temp','hue','spread'];
 let adding=false;
@@ -174,6 +175,7 @@ function fit(){
   }
 }
 function setPhotoView(){
+  uploadReveal?.cancel();
   const v=peek?'original':view;
   photo.dataset.view=v;
   for (const key of ['original','compare','lit']) pressed(key,key===v);
@@ -399,23 +401,41 @@ addEventListener('keydown',e=>{
 function stopPeek(){if(peek){peek=false;setPhotoView()}}
 addEventListener('keyup',e=>{if(e.code==='Space')stopPeek()});
 addEventListener('blur',stopPeek);
-function updateTargeting(loading=false){
-  const ready=useDepth&&!!depth;
-  $('subject').disabled=$('background').disabled=!ready;
-  $('flatNote').hidden=ready;
-  $('flatNote').textContent=loading?
-    'You can adjust lights now. Subject and background targeting will be ready after the depth model loads (about 25 MB on first use).':
-    'Flat view lights the whole photo. Separate targeting requires depth.';
+function layerLabel(){
+  if(!useDepth||!depth)return 'Flat view';
+  return depth.quick?'Quick preview':'Depth on';
 }
 function depthControls(){
   const note=$('analysis');
   note.innerHTML='<button type="button" title="Toggle depth-aware lighting"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-layers-difference" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M16 16v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h2v-2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-2" />   <path d="M10 8l-2 0l0 2" />   <path d="M8 14l0 2l2 0" />   <path d="M14 8l2 0l0 2" />   <path d="M16 14l0 2l-2 0" /> </svg><span></span></button>';
   const button=note.firstElementChild;
-  button.lastElementChild.textContent=useDepth?'Depth on':'Flat view';
-  updateTargeting();
+  button.lastElementChild.textContent=layerLabel();
+  $('subject').disabled=$('background').disabled=!useDepth;
+  $('flatNote').hidden=useDepth;
+  $('refinement').hidden=!depth.quick||!useDepth;
   button.setAttribute('aria-pressed',String(useDepth));
   button.onclick=()=>{useDepth=!useDepth;depthControls();queue()};
 }
+async function refinePhoto(){
+  const id=generation, button=$('refineDepth');
+  if(!depth?.quick||button.disabled)return;
+  button.disabled=true;
+  button.textContent=autoRefine?'Refining depth…':'Loading model…';
+  try{
+    const map=await window.estimateDepth(before);
+    if(id!==generation)return;
+    depth=surfaces(map);
+    autoRefine=true;
+    depthControls();queue();
+  }catch(error){
+    if(id!==generation)return;
+    autoRefine=false;
+    button.disabled=false;
+    button.textContent='Retry refinement';
+    toast('Could not refine depth. Quick preview is still available.');
+  }
+}
+$('refineDepth').onclick=refinePhoto;
 async function importPhoto(file,scene='portrait'){
   const id=++requestId;
   const image=new Image();
@@ -449,24 +469,22 @@ async function importPhoto(file,scene='portrait'){
   });
   if(guiding)topView=false;
   $('filename').title=$('filename').textContent;
-  depth=file?null:surfaces(scenes[scene].map);
-  $('flatNote').hidden=true;
+  depth=file?quickLayers(before):surfaces(scenes[scene].map);
+  $('refineDepth').disabled=false;
+  $('refineDepth').textContent='Refine depth · 25 MB';
   useDepth=true;
   showPins=true;updateCut(50);chooseView(guiding&&$('gear').value!=='model'?'original':'lit');syncControls();repaint();
-  if(!file){depthControls();return}
-  $('analysis').textContent='Loading depth…';
-  updateTargeting(true);
-  try{
-    const map=await window.estimateDepth(before);
-    if(id!==generation)return;
-    depth=surfaces(map);depthControls();queue();
-  }catch(error){
-    if(id!==generation)return;
-    $('analysis').textContent='Flat view';
-    updateTargeting();
-    $('flatNote').textContent='Depth unavailable. You can still adjust the lights. Choose the same photo again to retry.';
-    toast('Depth estimation is unavailable. Using flat view.');
+  depthControls();
+  if(!file)return;
+  // The original is clipped only during this wipe. Changing view or
+  // adjusting a light cancels it and restores the normal canvas styles.
+  if(view==='lit'&&lamps.some(l=>l.on&&(l.bright||l.boost))&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    uploadReveal=before.animate([
+      {display:'block',clipPath:'inset(0 35% 0 0)'},
+      {display:'block',clipPath:'inset(0 100% 0 0)'}
+    ],{duration:550,easing:'ease-in-out'});
   }
+  if(autoRefine)refinePhoto();
 }
 $('upload').onclick=()=>$('file').click();
 $('file').onchange=e=>{const file=e.target.files[0];if(file)importPhoto(file);e.target.value=''};

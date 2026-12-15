@@ -54,6 +54,40 @@ function profile(lamp){
   return {power:lamp.on?gain*power:0, falloff:-1/(radius*radius), vertical:tube ? .74 : 1};
 }
 
+// Approximate the subject from how easily each pixel connects to the frame
+// edge. Keep surface normals flat until the optional depth model has run.
+function quickLayers(source){
+  const thumb=document.createElement('canvas');
+  const scale=192/Math.max(source.width,source.height);
+  const w=thumb.width=Math.max(3,Math.round(source.width*scale));
+  const h=thumb.height=Math.max(3,Math.round(source.height*scale));
+  const ctx=thumb.getContext('2d');
+  ctx.drawImage(source,0,0,w,h);
+  const pixels=ctx.getImageData(0,0,w,h).data;
+  const cost=new Float32Array(w*h), map=new Float32Array(3*w*h);
+  const step=1.7/Math.min(w,h);
+  function through(i,j){
+    const a=i*4,b=j*4;
+    const delta=Math.max(Math.abs(pixels[a]-pixels[b]),Math.abs(pixels[a+1]-pixels[b+1]),
+      Math.abs(pixels[a+2]-pixels[b+2]));
+    return cost[j]+step+Math.max(0,delta-12)/110;
+  }
+  // Relax paths from all four borders. Crossing a strong edge costs more
+  // than crossing a patch of similar color.
+  for(let y=1;y<h-1;y++)cost.fill(1,y*w+1,(y+1)*w-1);
+  for(const d of [1,-1,1,-1]){
+    for(let i=d===1?w+1:w*h-w-2;i>w&&i<w*h-w-1;i+=d){
+      if(cost[i])cost[i]=Math.min(cost[i],through(i,i-d),through(i,i-d*w));
+    }
+  }
+  for(let i=0;i<cost.length;i++){
+    const x=(i%w)/(w-1)-.5,y=Math.floor(i/w)/(h-1)-.46;
+    const center=clamp(1-2.6*x*x-2.2*y*y);
+    map[i*3]=.08+.9*smooth(.66*cost[i]+.34*center);
+  }
+  return {map,w,h,quick:true};
+}
+
 function surfaces(depth) {
   const {width:w,height:h,data:z}=depth;
   const sorted=z.slice().sort();

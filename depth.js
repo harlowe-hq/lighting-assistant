@@ -11,9 +11,9 @@
   async function loadParts() {
     let next = 0, ready = parts.filter(Boolean).length;
     const progress = () => {
-      if (sceneId === 'upload' && !depth) {
-        $('analysis').textContent = ready === parts.length ? 'Estimating depth…' :
-          'Loading depth ' + Math.floor(100 * ready / parts.length) + '%';
+      if (depth?.quick && $('refineDepth').disabled) {
+        $('refineDepth').textContent = ready === parts.length ? 'Refining depth…' :
+          'Loading model · ' + Math.floor(100 * ready / parts.length) + '%';
       }
     };
     progress();
