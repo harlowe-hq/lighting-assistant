@@ -464,6 +464,7 @@ async function importPhoto(file,scene='portrait'){
     if(id!==generation)return;
     $('analysis').textContent='Flat view';
     updateTargeting();
+    $('flatNote').textContent='Depth unavailable. You can still adjust the lights. Choose the same photo again to retry.';
     toast('Depth estimation is unavailable. Using flat view.');
   }
 }
