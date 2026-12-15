@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Photography Lighting Tips to Try on Your Photo | Harlowe</title>
+<meta name="description" content="Try photography lighting tips on your own photo. Move a Harlowe light, adjust color and brightness, then follow a placement guide to set up your shot.">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><div class="wrapper top">
+  <img class="brand" alt="Harlowe" src="assets/logo.png"><span class="brandline"></span><span class="appname">Lighting Assistant</span>
+  <div class="actions">
+    <button type="button" class="square" id="help" title="How to use the lighting assistant" aria-label="Help"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-help-circle" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />   <path d="M12 16v.01" />   <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" /> </svg><span>Help</span></button>
+    <button type="button" class="secondary" id="save" aria-label="Save image" title="Save the lighting preview as a PNG"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-download" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />   <path d="M7 11l5 5l5 -5" />   <path d="M12 4l0 12" /> </svg><span>Save image</span></button>
+    <button type="button" class="primary" id="upload" aria-label="Upload photo"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-upload" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />   <path d="M7 9l5 -5l5 5" />   <path d="M12 4l0 12" /> </svg>Upload<span>photo</span></button>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden>
+  </div>
+</div></header>
+<div class="intro wrapper">
+  <div><h1>Photography Lighting Tips</h1>
+    <p id="lead">Try a tip on your photo, then see where to place the light.</p>
+  </div>
+  <nav id="tasks" class="segments" aria-label="What would you like to do?">
+    <button id="try" aria-pressed="true"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-bulb" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />   <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />   <path d="M9.7 17l4.6 0" /> </svg>Try lights</button>
+    <button id="guide" aria-pressed="false"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-map-2" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" />   <path d="M9 4v13" />   <path d="M15 7v5.5" />   <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" />   <path d="M19 18v.01" /> </svg>Set up my gear</button>
+  </nav>
+</div>
+<main class="wrapper">
+<section class="workspace" aria-label="Photo preview">
+  <div id="stage">
+    <button class="glass" id="chooseScene" aria-haspopup="dialog"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-photo" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M15 8h.01" />   <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z" />   <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />   <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" /> </svg><span id="filename">Studio portrait</span><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-down" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M6 9l6 6l6 -6" /> </svg></button>
+    <button id="show" aria-pressed="true" class="glass" title="Show or hide aiming pins"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-eye" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />   <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /> </svg><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-eye-off" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />   <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />   <path d="M3 3l18 18" /> </svg><span>Pins</span></button>
+    <div id="diagram" hidden></div>
+    <div id="diagramLabel" hidden>Top view</div>
+    <div id="views" class="segments" role="group" aria-label="Preview mode">
+      <button id="original" aria-pressed="false">Original</button>
+      <button id="compare" aria-pressed="false"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-circle-half-vertical" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />   <path d="M3 12h18" /> </svg>Compare</button>
+      <button id="lit" aria-pressed="true">Preview</button>
+    </div>
+    <div id="guideViews" class="segments" role="group" aria-label="Guide view" hidden>
+      <button id="fromAbove" aria-pressed="true"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-map-2" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" />   <path d="M9 4v13" />   <path d="M15 7v5.5" />   <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" />   <path d="M19 18v.01" /> </svg>Top view</button>
+      <button id="guideCompare" aria-pressed="false"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-circle-half-vertical" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />   <path d="M3 12h18" /> </svg>Compare</button>
+      <button id="onPhoto" aria-pressed="false">Preview</button>
+    </div>
+    <div id="photo" data-view="lit" role="group" aria-label="Lighting preview">
+      <canvas id="after" aria-label="Simulated lighting"></canvas><canvas id="before" aria-label="Original photo"></canvas>
+      <div id="divider">
+        <span class="badge">Original</span><span class="badge">Preview</span>
+        <div id="split" role="slider" tabindex="0" aria-label="Drag to compare the original and simulated lighting" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrows-horizontal" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M7 8l-4 4l4 4" />   <path d="M17 8l4 4l-4 4" />   <path d="M3 12l18 0" /> </svg></span></div>
+      </div>
+      <div id="pins"></div>
+    </div>
+    <div id="drop"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-photo-up" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M15 8h.01" />   <path d="M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5" />   <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l3.5 3.5" />   <path d="M14 14l1 -1c.679 -.653 1.473 -.829 2.214 -.526" />   <path d="M19 22v-6" />   <path d="M22 19l-3 -3l-3 3" /> </svg>Drop your photo here</div>
+  </div>
+  <div class="subbar"><span id="hint"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrows-move" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M18 9l3 3l-3 3" />   <path d="M15 12h6" />   <path d="M6 9l-3 3l3 3" />   <path d="M3 12h6" />   <path d="M9 18l3 3l3 -3" />   <path d="M12 15v6" />   <path d="M15 6l-3 -3l-3 3" />   <path d="M12 3v6" /> </svg><span>Drag a pin to aim the light.</span></span><span id="analysis" role="status"></span></div>
+  <div id="quickTips" class="tips" aria-label="Try a lighting tip">
+    <div class="tipsHead"><h2>Try a tip</h2><button id="undoTip" hidden><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-back-up" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M9 14l-4 -4l4 -4" />   <path d="M5 10h11a4 4 0 1 1 0 8h-1" /> </svg>Undo</button></div>
+    <div class="tipActions">
+      <button data-tip="side"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-shadow" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />   <path d="M13 12h5" />   <path d="M13 15h4" />   <path d="M13 18h1" />   <path d="M13 9h4" />   <path d="M13 6h1" /> </svg>Side light</button>
+      <button data-tip="warm"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-sunset-2" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M3 13h1" />   <path d="M20 13h1" />   <path d="M5.6 6.6l.7 .7" />   <path d="M18.4 6.6l-.7 .7" />   <path d="M8 13a4 4 0 1 1 8 0" />   <path d="M3 17h18" />   <path d="M7 20h5" />   <path d="M16 20h1" />   <path d="M12 5v-1" /> </svg>Warm light</button>
+      <button data-tip="fill"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-sun-low" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />   <path d="M4 12h.01" />   <path d="M12 4v.01" />   <path d="M20 12h.01" />   <path d="M12 20v.01" />   <path d="M6.31 6.31l-.01 -.01" />   <path d="M17.71 6.31l-.01 -.01" />   <path d="M17.7 17.7l.01 .01" />   <path d="M6.3 17.7l.01 .01" /> </svg>Add fill</button>
+    </div>
+    <p id="tipResult" aria-live="polite" hidden></p>
+  </div>
+  <div id="mapNote" hidden>Selected light only. Diagram shows direction, not scale.</div>
+</section>
+<aside>
+  <div id="gearHead" hidden>
+    <h2>Plan your shot</h2>
+    <label>Subject<select id="shot"><option value="portrait">Portrait</option><option value="product">Product</option><option value="talking">Talking head</option></select></label>
+    <label>Light source<select id="gear"><option value="model">Harlowe light</option><option value="other">Other continuous light</option><option value="window">Window light</option></select></label>
+  </div>
+  <div id="lampHeading" class="panelhead">
+    <h2>Your lights <span id="count"></span></h2>
+    <button id="reset" class="quiet" title="Restore the starting light" aria-label="Reset setup"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-restore" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M3.06 13a9 9 0 1 0 .49 -4.087" />   <path d="M3 4.001v5h5" />   <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> </svg><span>Reset</span></button>
+    <button id="add" class="primary" aria-haspopup="dialog"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-plus" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 5l0 14" />   <path d="M5 12l14 0" /> </svg>Add light</button>
+  </div>
+  <div class="fixtures" id="fixtures" role="group" aria-label="Lights in the scene"></div>
+  <template id="row">
+    <div class="fixture">
+      <button class="select" aria-pressed="false">
+        <span class="thumb"><img alt=""></span>
+        <span class="desc"><strong></strong><span><i></i><small></small></span></span>
+      </button>
+      <button role="switch" aria-checked="true"></button>
+    </div>
+  </template>
+  <div id="empty" hidden><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-bulb" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />   <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />   <path d="M9.7 17l4.6 0" /> </svg><h3>No lights yet</h3><p>Use Add light to start lighting your photo.</p></div>
+  <div id="editRow" class="tools" hidden>
+    <button id="swap" aria-haspopup="dialog"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrows-exchange" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M7 10h14l-4 -4" />   <path d="M17 14h-14l4 4" /> </svg>Swap</button>
+    <button id="remove"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-trash" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M4 7l16 0" />   <path d="M10 11l0 6" />   <path d="M14 11l0 6" />   <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />   <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg>Remove</button>
+    <label id="ownedLabel"><input id="owned" type="checkbox">I own this</label>
+  </div>
+  <div id="adjustments" hidden>
+    <div id="editTabs" class="segments" role="group" aria-label="Light settings">
+      <button data-edit="power" aria-pressed="true"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-sun" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />   <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /> </svg>Light</button>
+      <button data-edit="color" aria-pressed="false"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-color-filter" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M13.58 13.79c.27 .68 .42 1.43 .42 2.21c0 1.77 -.77 3.37 -2 4.46a5.93 5.93 0 0 1 -4 1.54c-3.31 0 -6 -2.69 -6 -6c0 -2.76 1.88 -5.1 4.42 -5.79" />   <path d="M17.58 10.21c2.54 .69 4.42 3.03 4.42 5.79c0 3.31 -2.69 6 -6 6a5.93 5.93 0 0 1 -4 -1.54" />   <path d="M12 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /> </svg>Color</button>
+      <button data-edit="position" aria-pressed="false"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-axis-x" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M4 13v.01" />   <path d="M4 9v.01" />   <path d="M4 5v.01" />   <path d="M17 20l3 -3l-3 -3" />   <path d="M4 17h16" /> </svg>Position</button>
+    </div>
+    <div class="offnote" id="off" hidden>This light is off. Adjust a setting to turn it on.</div>
+    <div id="powerPane">
+    <div class="paramhead target"><h3>Light target</h3>
+      <div class="segments" id="targets" role="group" aria-label="Light target">
+        <button id="subject">Subject</button><button id="background">Background</button>
+      </div>
+    </div>
+    <p id="flatNote" hidden>Flat view applies light to the whole photo. Layer targeting requires depth.</p>
+    <div class="group">
+      <label for="distance"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-ruler" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 4h14a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-7a1 1 0 0 0 -1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1" />   <path d="M4 8l2 0" />   <path d="M4 12l3 0" />   <path d="M4 16l2 0" />   <path d="M8 4l0 2" />   <path d="M12 4l0 3" />   <path d="M16 4l0 2" /> </svg><span id="distanceLabel">Distance to subject</span><output id="distanceVal" for="distance"></output></label>
+      <input type="range" id="distance" min="0.3" max="5" value="1" step="0.1">
+    </div>
+    <div class="group">
+      <div class="brightness"><label for="bright"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-sun" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />   <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /> </svg>Brightness</label><button id="boost" hidden aria-pressed="false"></button><output id="brightVal" for="bright"></output></div>
+      <input type="range" id="bright" min="0" max="100" value="75" step="1">
+    </div>
+    </div>
+    <div id="colorPane" hidden>
+    <div class="paramhead outputhead"><h3 id="unit"></h3>
+      <div class="segments" id="modes" role="group" aria-label="Light mode" hidden><button id="cct">White</button><button id="rgb">RGB</button></div>
+      <span id="white" class="minor"></span>
+    </div>
+    <div id="rating"></div>
+    <div class="group" id="temperature">
+      <label for="temp"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-temperature" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5" />   <path d="M10 9l4 0" /> </svg>Color temperature<output id="tempVal" for="temp"></output></label>
+      <input type="range" id="temp" min="2700" max="6500" step="50" value="4600">
+      <div class="ends"><span id="low">2700 K</span><span id="high">6500 K</span></div>
+    </div>
+    <div class="group" id="spectrum" hidden>
+      <label for="hue"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-color-filter" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M13.58 13.79c.27 .68 .42 1.43 .42 2.21c0 1.77 -.77 3.37 -2 4.46a5.93 5.93 0 0 1 -4 1.54c-3.31 0 -6 -2.69 -6 -6c0 -2.76 1.88 -5.1 4.42 -5.79" />   <path d="M17.58 10.21c2.54 .69 4.42 3.03 4.42 5.79c0 3.31 -2.69 6 -6 6a5.93 5.93 0 0 1 -4 -1.54" />   <path d="M12 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /> </svg>Hue<output id="hueVal" for="hue"></output></label>
+      <input type="range" id="hue" min="0" max="359" step="1" value="213">
+      <div class="ends"><span>0°</span><span>359°</span></div>
+    </div>
+    </div>
+    <div id="positionPane" hidden>
+    <div class="group">
+      <label for="spread"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-focus-2" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <circle cx="12" cy="12" r=".5" fill="currentColor" />   <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />   <path d="M12 3l0 2" />   <path d="M3 12l2 0" />   <path d="M12 19l0 2" />   <path d="M19 12l2 0" /> </svg><span id="coverage"></span><output id="spreadVal" for="spread"></output></label>
+      <input type="range" id="spread" min="10" max="100" step="1" value="70">
+      <div class="ends" id="zoom" hidden><span></span><span></span></div>
+    </div>
+    <div class="positionhead"><h3>Light position</h3><span>Relative to camera</span></div>
+    <div class="group">
+      <label for="azimuth"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrows-horizontal" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M7 8l-4 4l4 4" />   <path d="M17 8l4 4l-4 4" />   <path d="M3 12l18 0" /> </svg>Horizontal angle<output id="azimuthVal" for="azimuth"></output></label>
+      <input type="range" id="azimuth" min="-80" max="80" value="0" step="1">
+    </div>
+    <div class="group">
+      <label for="elevation"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrows-vertical" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M8 7l4 -4l4 4" />   <path d="M8 17l4 4l4 -4" />   <path d="M12 3l0 18" /> </svg>Vertical angle<output id="elevationVal" for="elevation"></output></label>
+      <input type="range" id="elevation" min="-75" max="75" value="0" step="1">
+    </div>
+    </div>
+  </div>
+  <div id="guidePanel" hidden>
+    <div class="guideSide"><strong>Light from</strong>
+      <div class="segments"><button id="fromLeft">Left</button><button id="fromRight">Right</button></div>
+    </div>
+    <button id="suggest"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-wand" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M6 21l15 -15l-3 -3l-15 15l3 3" />   <path d="M15 6l3 3" />   <path d="M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" />   <path d="M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" /> </svg>Use suggested position</button>
+    <label class="checkline"><input type="checkbox" id="reflect">Add a white reflector (diagram only)</label>
+    <ol id="steps"></ol>
+    <button class="secondary" id="retake"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-camera-plus" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M12 20h-7a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v3.5" />   <path d="M16 19h6" />   <path d="M19 16v6" />   <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> </svg>Compare a test shot</button>
+    <input type="file" id="testFile" accept="image/*" hidden>
+    <button class="quiet" id="backToLight">Adjust lights <svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-right" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 12l14 0" />   <path d="M13 18l6 -6" />   <path d="M13 6l6 6" /> </svg></button>
+  </div>
+  <div id="buyPanel" hidden>
+    <div id="kit" hidden><label>Mini II kit<select id="kitChoice"><option value="0">Standard Kit</option><option value="1">Creator Kit</option></select></label></div>
+    <div class="buy">
+      <div class="selection"><b id="buyName"></b><small id="buyDetail"></small></div>
+      <a id="source" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View product <svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M17 7l-10 10" />   <path d="M8 7l9 0l0 9" /> </svg></a>
+      <button id="review" aria-haspopup="dialog" hidden>View setup <svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-right" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 12l14 0" />   <path d="M13 18l6 -6" />   <path d="M13 6l6 6" /> </svg></button>
+      <button id="useOwned" hidden>Setup guide <svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-right" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 12l14 0" />   <path d="M13 18l6 -6" />   <path d="M13 6l6 6" /> </svg></button>
+    </div>
+  </div>
+  <div class="disclaimer"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-info-circle" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />   <path d="M12 9h.01" />   <path d="M11 12h1v4h1" /> </svg><span id="limit">Approximate preview based on published specs. Actual lighting will vary.</span></div>
+</aside>
+</main>
+<section class="learn wrapper" id="lessons">
+  <h2>What changes when you move the light?</h2>
+  <div class="lessons">
+    <article><h3>Bring out texture</h3><p>Place your light 45° to one side. Watch the cheek facing the light, or look at the edges of a product. Move the light toward the camera for a flatter look.</p><button data-tip="side">Try side light <svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M17 7l-10 10" />   <path d="M8 7l9 0l0 9" /> </svg></button></article>
+    <article><h3>Warm up a portrait</h3><p>Start at 4000 K. Keep your camera’s white balance fixed as you adjust the light. Check skin against a neutral part of the scene.</p><button data-tip="warm">Try warm light <svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M17 7l-10 10" />   <path d="M8 7l9 0l0 9" /> </svg></button></article>
+    <article><h3>Lift shadows gently</h3><p>Try a second, dimmer light on the opposite side. Toggle it off and on. If both sides look equally bright, turn the fill down.</p><button data-tip="fill">Try a fill light <svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M17 7l-10 10" />   <path d="M8 7l9 0l0 9" /> </svg></button></article>
+  </div>
+  <details><summary>How accurate is the preview?</summary><p>The preview adds light to an existing photo. Use it to compare placement and color. It can’t measure exposure, reproduce every shadow or predict reflections. Confirm the result with a test shot.</p></details>
+  <details><summary>Can I use lights I already own?</summary><p>Choose Set up my gear. Pick your light or a window, then follow the top view. A white card can bounce light into the shadows. The reflector and window are placement guides only.</p></details>
+  <details><summary>Where do my photos go?</summary><p>Your photos stay in this browser on this device. Save a preview before closing the page. Product links open Harlowe’s website without your photo.</p></details>
+</section>
+<footer class="wrapper"><span><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-lock" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />   <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />   <path d="M8 11v-4a4 4 0 1 1 8 0v4" /> </svg>Photos stay on your device</span><span>Harlowe Lighting Assistant <b>DEMO</b></span></footer>
+<dialog id="scenes" aria-labelledby="sceneTitle">
+  <div class="panelhead"><h2 id="sceneTitle">Choose a photo</h2><button class="square" id="closeScenes" aria-label="Close samples"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-x" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M18 6l-12 12" />   <path d="M6 6l12 12" /> </svg></button></div>
+  <p>Keep your lights and aim them at a new subject.</p>
+  <div id="sampleOptions"></div>
+  <button id="ownPhoto" class="primary"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-upload" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />   <path d="M7 9l5 -5l5 5" />   <path d="M12 4l0 12" /> </svg>Upload your photo</button>
+</dialog>
+<dialog id="testDialog" aria-labelledby="testTitle">
+  <div class="panelhead"><h2 id="testTitle">Compare your shots</h2><button class="square" id="closeTest" aria-label="Close comparison"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-x" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M18 6l-12 12" />   <path d="M6 6l12 12" /> </svg></button></div>
+  <p>Original photo and your new shot. Neither image includes simulated light.</p>
+  <div id="testPhotos"><figure><canvas id="realBefore"></canvas><figcaption>Original</figcaption></figure><figure><canvas id="realAfter"></canvas><figcaption>Test shot</figcaption></figure></div>
+  <button id="retry" class="secondary"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-camera" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" />   <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> </svg>Choose another test shot</button>
+</dialog>
+<div id="message" role="status" hidden></div>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="panelhead"><div><h2 id="pickerTitle"></h2><p id="pickerHint"></p></div><button class="square" id="cancel" aria-label="Close light picker"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-x" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M18 6l-12 12" />   <path d="M6 6l12 12" /> </svg></button></div>
+  <div id="models"></div>
+</dialog>
+<dialog id="summary" aria-labelledby="summaryTitle">
+  <div class="panelhead"><h2 id="summaryTitle">Your lighting setup</h2><button class="square" id="closeSummary" aria-label="Close setup"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-x" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M18 6l-12 12" />   <path d="M6 6l12 12" /> </svg></button></div>
+  <p>Only lights marked for purchase are linked. Check kit contents on each product page.</p>
+  <div id="shopping"></div>
+</dialog>
+<dialog id="instructions" aria-labelledby="helpTitle"><div class="panelhead"><h2 id="helpTitle">Using the Lighting Assistant</h2><button class="square" id="close" aria-label="Close help"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-x" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M18 6l-12 12" />   <path d="M6 6l12 12" /> </svg></button></div>
+<p>Upload a photo from your camera angle or drag it onto the preview. Photos stay on this device and are resized to a maximum of 1,600 pixels on the long edge.</p>
+<h3>Build your setup</h3>
+<p>Choose Add light to place a new light. You can use the same model more than once. Select a light to adjust it, swap the model or remove it. The switch turns a light off without losing its settings. Reset restores the starting light. Mark lights you already own to leave them out of the shopping list. Select the scene name on the photo to change samples.</p>
+<h3>Aim each light</h3>
+<p>A pin marks where the beam lands. Drag it or select a light and click the photo. The small triangle shows which side the light comes from. Choose Subject or Background to favor that layer. If the estimated depth looks wrong, click Depth on to switch to Flat view.</p>
+<p>Open Position to adjust angles, or Color for temperature and hue. Set the distance from the light to its target. In the preview, a closer light produces a brighter, smaller pool of light. With both angles at 0°, the light faces the subject from the camera. Move it left or right with Horizontal angle, and below or above with Vertical angle.</p>
+<h3>Adjust the beam and color</h3>
+<p>Beam angle assumes the compatible zoom lens is fitted. Preview spread only changes the simulated coverage. RGB previews show relative color. Boost returns to the previous brightness after 30 seconds. Pocket Flash uses its continuous LED only.</p>
+<h3>Compare and save</h3>
+<p>Drag the divider in Compare, or hold the space bar over the photo to see the original. Save image exports the preview without pins. From the top view, it saves your placement guide instead. View product opens the selected light on Harlowe. For multiple lights, View setup lists each model and its product page.</p>
+<h3>About the simulation</h3>
+<p>White light uses published lumen ratings, interpolated where available. Mini II, Micro Bi-Color and Max Bi-Color also use published spot-to-flood ratios. The preview compresses brightness differences for display.</p>
+<p>The assistant estimates depth from a single photo. It assumes a portrait-sized scene and approximates distance falloff and surface angles. It cannot measure exposure or reconstruct cast shadows and reflections. The <a href="https://www.harlowe.com/pages/studio-photography-setup" target="_blank" rel="noopener noreferrer">original Harlowe studio portrait</a> already has studio lighting. This preview adds simulated light to the existing photo.</p>
+<div class="details">Depth Anything V2 Small · ONNX Runtime Web · Tabler Icons</div></dialog>
+<script src="catalog.js"></script>
+<script src="assets/maps.js"></script>
+<script src="light.js"></script>
+<script src="placement.js"></script>
+<script src="studio.js"></script>
+<script src="load-depth.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
