@@ -84,6 +84,7 @@ for(const [id,m] of Object.entries(catalog)){
   option.dataset.model=id;
   option.innerHTML='<span class="thumb"><img alt=""></span><span class="modelText"><strong></strong><span></span><small></small></span><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-check" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M5 12l5 5l10 -10" /> </svg>';
   const img=option.querySelector('img');
+  img.fetchPriority='low';
   img.src=m.img;
   img.style.setProperty('--size',m.scale);
   const info=option.querySelector('.modelText');
@@ -398,12 +399,20 @@ addEventListener('keydown',e=>{
 function stopPeek(){if(peek){peek=false;setPhotoView()}}
 addEventListener('keyup',e=>{if(e.code==='Space')stopPeek()});
 addEventListener('blur',stopPeek);
+function updateTargeting(loading=false){
+  const ready=useDepth&&!!depth;
+  $('subject').disabled=$('background').disabled=!ready;
+  $('flatNote').hidden=ready;
+  $('flatNote').textContent=loading?
+    'You can adjust lights now. Subject and background targeting will be ready after the depth model loads (about 25 MB on first use).':
+    'Flat view lights the whole photo. Separate targeting requires depth.';
+}
 function depthControls(){
-  $('flatNote').hidden=useDepth&&!!depth;
   const note=$('analysis');
   note.innerHTML='<button type="button" title="Toggle depth-aware lighting"><svg aria-hidden="true"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round"   class="icon icon-tabler icons-tabler-outline icon-tabler-layers-difference" >   <path stroke="none" d="M0 0h24v24H0z" fill="none"/>   <path d="M16 16v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h2v-2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-2" />   <path d="M10 8l-2 0l0 2" />   <path d="M8 14l0 2l2 0" />   <path d="M14 8l2 0l0 2" />   <path d="M16 14l0 2l-2 0" /> </svg><span></span></button>';
   const button=note.firstElementChild;
   button.lastElementChild.textContent=useDepth?'Depth on':'Flat view';
+  updateTargeting();
   button.setAttribute('aria-pressed',String(useDepth));
   button.onclick=()=>{useDepth=!useDepth;depthControls();queue()};
 }
@@ -445,7 +454,8 @@ async function importPhoto(file,scene='portrait'){
   useDepth=true;
   showPins=true;updateCut(50);chooseView(guiding&&$('gear').value!=='model'?'original':'lit');syncControls();repaint();
   if(!file){depthControls();return}
-  $('analysis').textContent='Estimating depth…';
+  $('analysis').textContent='Loading depth…';
+  updateTargeting(true);
   try{
     const map=await window.estimateDepth(before);
     if(id!==generation)return;
@@ -453,7 +463,7 @@ async function importPhoto(file,scene='portrait'){
   }catch(error){
     if(id!==generation)return;
     $('analysis').textContent='Flat view';
-    $('flatNote').hidden=false;
+    updateTargeting();
     toast('Depth estimation is unavailable. Using flat view.');
   }
 }
