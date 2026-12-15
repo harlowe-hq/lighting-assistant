@@ -4,6 +4,14 @@ Try a lighting setup on a portrait, a tabletop product or a talking-head scene. 
 
 This prototype uses published light output and an estimate of scene depth. Use the preview to explore relative changes. Confirm exposure, shadows and reflections on set.
 
+## Review a setup
+
+[Open the demo](https://harlowe-hq.github.io/lighting-assistant/) and choose **Feedback**. You can mark a spot on the photo and describe anything that seems unrealistic, confusing or hard to reproduce. The sample photos are enough for a review.
+
+**Copy feedback** creates a text note with your comment, the marked position and the current setup. Paste it into your preferred chat. Supported mobile browsers also offer a share sheet. The note leaves out the photo and file name.
+
+To report an issue publicly, use **Open draft on GitHub**. This passes the note to GitHub and requires an account. Review the draft before submitting it. Keep private information out of public issues.
+
 ## Run locally
 
 Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local preview](http://127.0.0.1:8000/). No build step or API key is needed.

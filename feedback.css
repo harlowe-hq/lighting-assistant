@@ -1,0 +1,34 @@
+.actions #feedback{color:#f6e5cb;border:1px solid #ecdbba70;padding:0 14px}
+.actions #feedback:hover{background:#ffffff18}
+#feedbackDialog{width:min(460px,94vw);max-height:92dvh;padding:18px 22px;overscroll-behavior:contain}
+#feedbackDialog p,.spotRow{color:var(--muted);font-size:14px;line-height:1.35}
+#feedbackDialog #feedbackContext{margin:0 0 14px}
+#feedbackDialog label{font-size:16px;font-weight:600;margin:12px 0 6px}
+#feedbackDialog textarea{display:block;font:inherit;resize:vertical;width:100%;color:var(--ink);background:#fff;border:1px solid #bdbeb8;border-radius:10px;padding:10px;line-height:1.35}
+#feedbackDialog textarea:focus-visible,#publicFeedback summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#markSpot{position:relative;display:block;cursor:crosshair;border-radius:10px;margin:auto;overflow:hidden}
+#feedbackCanvas{display:block;max-height:min(225px,28dvh);max-width:100%;width:auto}
+#feedbackPin{position:absolute;transform:translate(-50%,-50%);pointer-events:none;width:20px;height:20px;background:#c24a13;border-radius:100%;border:3px solid white;box-shadow:0 1px 6px #000b}
+.spotRow{display:flex;justify-content:space-between;align-items:center;min-height:34px}
+#clearSpot,#openIssue{color:var(--accent);font-weight:600;min-height:36px}
+#clearSpot{padding:0 7px}
+.feedbackActions{display:flex;gap:9px;margin-top:14px}
+.feedbackActions button{flex:1;border-radius:25px;min-height:44px;font-weight:600}
+#feedbackDialog #feedbackStatus{color:#245b3d;font-weight:550}
+#feedbackStatus:empty{display:none}
+#feedbackDialog #manualCopy{margin-top:8px}
+#publicFeedback{border-top:1px solid var(--border);margin-top:14px;padding-top:8px;font-size:14px;color:var(--muted)}
+#publicFeedback summary{cursor:pointer;line-height:34px}
+#publicFeedback p{margin:2px 0 3px}
+@media(max-width:980px){
+  .top{gap:12px}.actions{gap:6px}.actions #feedback{padding:0 11px}
+}
+@media(max-width:780px){.brandline,.appname{display:none}}
+@media(max-width:590px){
+  .actions{gap:2px}.actions #feedback{font-size:14px;padding:0 9px;gap:5px;height:38px;margin-right:3px}
+  #feedbackDialog{padding:13px 16px}#feedbackDialog textarea{font-size:16px}
+}
+@media(max-width:389px){
+  .top{gap:5px}.brand{width:50px}.actions #feedback .icon{display:none}
+  .actions #upload{padding:0 9px;margin-left:0}
+}
