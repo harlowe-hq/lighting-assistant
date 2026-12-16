@@ -8,9 +8,9 @@ This prototype uses published light output and an estimate of scene depth. Use t
 
 [Open the demo](https://harlowe-hq.github.io/lighting-assistant/) and choose **Feedback**. You can mark a spot on the photo and describe anything that seems unrealistic, confusing or hard to reproduce. The sample photos are enough for a review.
 
-**Copy feedback** creates a text note with your comment, the marked position and the current setup. Paste it into your preferred chat. Supported mobile browsers also offer a share sheet. The note leaves out the photo and file name.
+On the online demo, type your comment and choose **Send feedback**. No sign-in is needed. You can add your name or leave it blank. Harlowe receives the comment, optional name, current lighting setup and any marked position. Your photo and file name stay on your device. A reference appears once the note has been saved.
 
-To report an issue publicly, use **Open draft on GitHub**. This passes the note to GitHub and requires an account. Review the draft before submitting it. Keep private information out of public issues.
+If the connection drops, retry the same note to confirm delivery. You can also use **Copy feedback** to paste the note into a chat or use **Share** on supported devices. With either option, choose the recipient and send it yourself.
 
 ## Run locally
 

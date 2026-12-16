@@ -1,10 +1,17 @@
-// Feedback stays in the current tab until the reviewer explicitly copies or shares it.
+// The canvas stays local. Send only the fields shown in the feedback dialog.
 (() => {
   const dialog = $('feedbackDialog'), note = $('feedbackNote');
   const canvas = $('feedbackCanvas'), pin = $('feedbackPin');
-  const share = $('shareFeedback'), copy = $('copyFeedback'), issue = $('openIssue');
+  const share = $('shareFeedback'), copy = $('copyFeedback'), send = $('sendFeedback');
+  const name = $('feedbackName'), editor = $('feedbackEditor'), receipt = $('feedbackReceipt');
   const status = $('feedbackStatus'), fallback = $('manualCopy');
   let spot, context, setup;
+  let sending = false, attempt;
+  name.value = (new URLSearchParams(location.hash.slice(1)).get('reviewer') || '').slice(0, 60);
+  if (location.origin !== 'https://harlowe-hq.github.io') {
+    send.hidden = true;
+    $('feedbackPrivacy').textContent = 'Copy or share your feedback here. Direct submission is available on the online demo.';
+  }
 
   function describeLight(lamp, i) {
     const model = catalog[lamp.model];
@@ -55,13 +62,16 @@
 
   function message() {
     const mark = spot ? 'Marked area from top left · ' + spot.x + '% across, ' + spot.y + '% down' : '';
-    return ['Harlowe Lighting Assistant', note.value.trim(), mark, setup].filter(Boolean).join('\n\n');
+    return ['Harlowe Lighting Assistant', name.value.trim(), note.value.trim(), mark, setup].filter(Boolean).join('\n\n');
   }
 
   function refresh() {
+    status.classList.remove('error');
     status.textContent = '';
     fallback.hidden = true;
-    copy.disabled = share.disabled = issue.disabled = !note.value.trim();
+    copy.disabled = share.disabled = send.disabled = sending || !note.value.trim();
+    name.readOnly = note.readOnly = $('markSpot').disabled = $('clearSpot').disabled = sending;
+    send.textContent = sending ? 'Sending…' : 'Send feedback';
   }
 
   function mark(point) {
@@ -77,14 +87,19 @@
   }
 
   $('feedback').onclick = () => {
-    snapshot();
-    mark(null);
-    share.hidden = !navigator.share;
-    $('publicFeedback').open = false;
+    if (!sending) {
+      const previous = setup;
+      snapshot();
+      mark(note.value.trim() && previous === setup ? spot : null);
+      share.hidden = !navigator.share;
+      receipt.hidden = true;
+      editor.hidden = false;
+      $('feedbackTitle').textContent = 'Give feedback';
+    }
     dialog.showModal();
     dialog.scrollTop = 0;
   };
-  $('closeFeedback').onclick = () => dialog.close();
+  $('closeFeedback').onclick = $('feedbackDone').onclick = () => dialog.close();
   $('markSpot').onclick = e => {
     const box = canvas.getBoundingClientRect();
     mark(e.detail === 0 ? {x:50, y:50} : {
@@ -93,9 +108,55 @@
     });
   };
   $('clearSpot').onclick = () => mark(null);
-  note.oninput = refresh;
+  name.oninput = note.oninput = refresh;
+
+  send.onclick = async () => {
+    if (sending || send.hidden || !note.value.trim()) return;
+    const fields = {name:name.value.trim(), note:note.value.trim(), setup, spot};
+    const draft = JSON.stringify(fields);
+    if (attempt?.draft !== draft) attempt = {draft, id:crypto.randomUUID()};
+    const {id} = attempt;
+    sending = true;
+    refresh();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    let error = 'We couldn’t confirm delivery. Try again or copy your feedback.';
+    try {
+      const result = await fetch(send.dataset.endpoint, {
+        method: 'POST', credentials: 'omit', redirect: 'error', signal: controller.signal,
+        headers: {'Content-Type':'application/json'}, body: JSON.stringify({id, ...fields})
+      });
+      if (result.status === 429) error = 'Please wait a minute before trying again.';
+      if (result.status === 413) error = 'This setup is too long to send. Copy your feedback instead.';
+      if (!result.ok || (await result.json()).id !== id) return;
+      error = '';
+      attempt = null;
+      note.value = '';
+      editor.hidden = true;
+      receipt.hidden = false;
+      $('feedbackTitle').textContent = 'Feedback received';
+      $('feedbackThanks').textContent = 'Thanks! Harlowe received your feedback. Reference ' + id.slice(0, 8).toUpperCase() + '.';
+      if (dialog.open) {
+        dialog.scrollTop = 0;
+        $('feedbackDone').focus();
+      } else toast('Feedback received.');
+    } catch {
+      if (!navigator.onLine) error = 'You’re offline. Reconnect to send or copy your feedback.';
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+      refresh();
+      if (error) {
+        status.classList.add('error');
+        status.textContent = error;
+        if (dialog.open) status.scrollIntoView({block:'nearest'});
+        else toast(error);
+      }
+    }
+  };
 
   copy.onclick = async () => {
+    refresh();
     const text = message();
     try {
       await navigator.clipboard.writeText(text);
@@ -114,15 +175,5 @@
     } catch (error) {
       if (error.name !== 'AbortError') status.textContent = 'Use Copy feedback to share your note.';
     }
-  };
-  issue.onclick = () => {
-    const link = new URL('https://github.com/harlowe-hq/lighting-assistant/issues/new');
-    link.searchParams.set('title', 'Feedback · ' + context);
-    link.searchParams.set('body', message());
-    if (link.href.length > 7400) {
-      status.textContent = 'This setup is too long for a link. Use Copy feedback instead.';
-      return;
-    }
-    window.open(link.href, '_blank', 'noopener,noreferrer');
   };
 })();
