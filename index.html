@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-4vvSfH1NEHObJTdirR8CRXpa2tgdf6+7nzUjdGWmLnc=' 'sha256-9Cu73JLZuOegjBkcRjmABVVW8jtJqTO1QjbpDIyZYhY=' 'sha256-KImIF++hgHF0FvzsyYfe1l0NsFI8l4WlNPQr8/wgYr4=' 'sha256-jlYFnnW5XoOGDzQALRDGshtVvxMcAaE4QS6+XzQ6yiw=' 'sha256-rwzzsQpq1bVQ3DPISduahNdCB8YhSQLyTZAz+Wx7ewg=' 'sha256-BdxeZ0PJKZQCug6poWhKWBfZ28U+JsVY5MG+Z/Zh+cs=' 'sha256-PRRPxU6qhla9S4vAtXhguITForZnALjhkPm4qebUkF0=' 'sha256-T3SD3AEASqaqCmjiIGA5r0ROWzWZleKe17vXoY4U1wA=' 'sha256-v1myTbMsessqb1tgE0ImUOR+ZvAo4cDHT76g/fURV1E=' 'sha256-JlupmhApeQR8xfUu3+KQOp6D98D6ucAinsxKA4Zy1W0=' 'sha256-YtulwArUkIdrM1UYD0h/pEw95kuOVsYKRET7vvuZ9hE=' 'sha256-i/qxgCtgwcoW8X0RN0O/EUoeRbTO+3ytCHrRHY5wrcA='; worker-src blob:; connect-src 'self' https://harlowe-lighting-feedback.pages.dev/feedback; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-4vvSfH1NEHObJTdirR8CRXpa2tgdf6+7nzUjdGWmLnc=' 'sha256-kaVRJUjKlYUk29AT9MewkDer3jKRBOCZO35eQaxLQC4=' 'sha256-KImIF++hgHF0FvzsyYfe1l0NsFI8l4WlNPQr8/wgYr4=' 'sha256-jlYFnnW5XoOGDzQALRDGshtVvxMcAaE4QS6+XzQ6yiw=' 'sha256-rwzzsQpq1bVQ3DPISduahNdCB8YhSQLyTZAz+Wx7ewg=' 'sha256-BdxeZ0PJKZQCug6poWhKWBfZ28U+JsVY5MG+Z/Zh+cs=' 'sha256-PRRPxU6qhla9S4vAtXhguITForZnALjhkPm4qebUkF0=' 'sha256-dcOB7G6GBjkV8L1YnyfkKuRnNrx/vswZnCllJfFUpoU=' 'sha256-v1myTbMsessqb1tgE0ImUOR+ZvAo4cDHT76g/fURV1E=' 'sha256-JlupmhApeQR8xfUu3+KQOp6D98D6ucAinsxKA4Zy1W0=' 'sha256-YtulwArUkIdrM1UYD0h/pEw95kuOVsYKRET7vvuZ9hE=' 'sha256-viAOZUJ93uVa9HKzwQQ5V7/L0nCUOU08cppF2ZyUnYg='; worker-src blob:; connect-src 'self' https://harlowe-lighting-feedback.pages.dev/feedback; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Harlowe · Lighting Coach 2.0</title>
-<link rel="preload" href="assets/maps.js" as="script" fetchpriority="high">
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/portrait.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="feedback.css?v=2">
+<script id="sampleMapsScript" src="assets/maps.js" async fetchpriority="low"></script>
+<link rel="stylesheet" href="feedback.css?v=2" id="feedbackStyle" media="print">
 <style>@font-face{font-family:Caslon;src:url(assets/caslon.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Source;src:url(assets/source.ttf) format("truetype");font-weight:200 900;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -57,6 +57,7 @@ input:not([type=range]),select,textarea{min-width:0;border:1px solid #d8d8d2;bor
 html[lang="zh-CN"] body, .tools [data-do="lang"]{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
 .tools [data-do="lang"]{white-space:nowrap;flex-shrink:0}
 header .brand{width:auto}
+#opening{position:absolute;color:#f4ebdd;pointer-events:none}
 .tools #feedback{border-color:#ecdbba70;color:#f6e5cb;white-space:nowrap}
 #feedbackDialog{--muted:var(--mut);--accent:var(--hi)}
 #feedbackDialog label{display:block}
@@ -79,6 +80,7 @@ header .brand{width:auto}
 <div id="grid">
 <div class="left">
 <div class="stage" id="stage">
+<div id="opening" role="status">Loading preview…</div>
 <div class="fit" id="fit"><canvas id="screen"></canvas><div id="divider"></div><div id="pins"></div></div>
 <div id="inset"></div><div id="above"></div><div id="floating"></div>
 </div>
@@ -7127,15 +7129,15 @@ const catalog = {
 };
 
 </script>
-<script src="assets/maps.js"></script>
 <script data-module="samples">const samplesrc='assets/portrait.jpg';
-const sampleDepth={width:518,height:350,data:Float32Array.from(atob(sampleMaps.portrait),c=>c.charCodeAt(0)/255)};
-
 const scenes={
-  portrait:{title:'Studio portrait',src:samplesrc,map:sampleDepth,aim:{x:.305,y:.4}},
-  product:{title:'Tabletop product',src:'assets/product.jpg',map:{width:518,height:350,data:Float32Array.from(atob(sampleMaps.product),c=>c.charCodeAt(0)/255)},aim:{x:.69,y:.59}},
-  talking:{title:'Talking head',src:'assets/talking.jpg',map:{width:518,height:350,data:Float32Array.from(atob(sampleMaps.talking),c=>c.charCodeAt(0)/255)},aim:{x:.45,y:.30}}
+  portrait:{title:'Studio portrait',src:samplesrc,aim:{x:.305,y:.4}},
+  product:{title:'Tabletop product',src:'assets/product.jpg',aim:{x:.69,y:.59}},
+  talking:{title:'Talking head',src:'assets/talking.jpg',aim:{x:.45,y:.30}}
 };
+function sampleDepth(job){
+ return surfaces({width:518,height:350,data:Float32Array.from(atob(sampleMaps[job]),c=>c.charCodeAt(0)/255)})
+}
 </script>
 <script data-module="light">
 // Relative light, not exposure. The original pixels are kept separate from the preview.
@@ -8024,9 +8026,17 @@ async function openScene(s,pic=null,firstPage='preview',label=''){
  resetPhotos();state=s;page=firstPage;basePhoto=pic;
  userPhoto=!!(pic&&label);
  if(userPhoto){photoTitle=label;depth=quickLayers(pic.can);autoDepth()}
- else depth=pic?surfaces(scenes[s.job].map):null;
+ else if(!pic)depth=null;
+ else depth=typeof sampleMaps==='undefined'?quickLayers(pic.can):sampleDepth(s.job);
+ $('opening').hidden=true;
  refresh(true)
 }
+// A late sample map must never replace the depth of an upload or a retake.
+$('sampleMapsScript').addEventListener('load',()=>{
+ if(!basePhoto||userPhoto||photoTitle||!depth?.quick||!scenes[state.job])return;
+ depth=sampleDepth(state.job);updateDepth();paint();tone();
+ if(page==='review'&&cutZone==='subject')renderCheck()
+});
 function badPhoto(){say(t('图片无法读取。请选清晰的 JPG、PNG 或 WebP，单张小于 38 MB。','Use a readable JPG, PNG or WebP under 38 MB.'))}
 function openFileClick(id){$(id).value='';$(id).click()}
 let pendingJob,pendingGear='standard',pendingError='auto',requestPhoto=0,keepPlan=false;
@@ -8516,7 +8526,8 @@ document.addEventListener('input',e=>{
  queuePaint()
 });
 if(qs.get('demo')==='gold')window.addEventListener('DOMContentLoaded',demoStart);else openScene(state);
+$('feedbackStyle').media='all';
 </script>
-<script src="depth.js?coach=2.0.1"></script>
+<script src="load-depth.js"></script>
 <script src="feedback.js?v=3"></script>
 </body></html>
