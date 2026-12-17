@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-4vvSfH1NEHObJTdirR8CRXpa2tgdf6+7nzUjdGWmLnc=' 'sha256-kaVRJUjKlYUk29AT9MewkDer3jKRBOCZO35eQaxLQC4=' 'sha256-KImIF++hgHF0FvzsyYfe1l0NsFI8l4WlNPQr8/wgYr4=' 'sha256-jlYFnnW5XoOGDzQALRDGshtVvxMcAaE4QS6+XzQ6yiw=' 'sha256-rwzzsQpq1bVQ3DPISduahNdCB8YhSQLyTZAz+Wx7ewg=' 'sha256-BdxeZ0PJKZQCug6poWhKWBfZ28U+JsVY5MG+Z/Zh+cs=' 'sha256-PRRPxU6qhla9S4vAtXhguITForZnALjhkPm4qebUkF0=' 'sha256-dcOB7G6GBjkV8L1YnyfkKuRnNrx/vswZnCllJfFUpoU=' 'sha256-v1myTbMsessqb1tgE0ImUOR+ZvAo4cDHT76g/fURV1E=' 'sha256-JlupmhApeQR8xfUu3+KQOp6D98D6ucAinsxKA4Zy1W0=' 'sha256-YtulwArUkIdrM1UYD0h/pEw95kuOVsYKRET7vvuZ9hE=' 'sha256-viAOZUJ93uVa9HKzwQQ5V7/L0nCUOU08cppF2ZyUnYg='; worker-src blob:; connect-src 'self' https://harlowe-lighting-feedback.pages.dev/feedback; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-4vvSfH1NEHObJTdirR8CRXpa2tgdf6+7nzUjdGWmLnc=' 'sha256-kaVRJUjKlYUk29AT9MewkDer3jKRBOCZO35eQaxLQC4=' 'sha256-KImIF++hgHF0FvzsyYfe1l0NsFI8l4WlNPQr8/wgYr4=' 'sha256-jlYFnnW5XoOGDzQALRDGshtVvxMcAaE4QS6+XzQ6yiw=' 'sha256-rwzzsQpq1bVQ3DPISduahNdCB8YhSQLyTZAz+Wx7ewg=' 'sha256-BdxeZ0PJKZQCug6poWhKWBfZ28U+JsVY5MG+Z/Zh+cs=' 'sha256-PRRPxU6qhla9S4vAtXhguITForZnALjhkPm4qebUkF0=' 'sha256-pSlaNgIUj2z53ZuFDELs1dLDbOq5BTt+LT/s/B5MXuY=' 'sha256-v1myTbMsessqb1tgE0ImUOR+ZvAo4cDHT76g/fURV1E=' 'sha256-JlupmhApeQR8xfUu3+KQOp6D98D6ucAinsxKA4Zy1W0=' 'sha256-YtulwArUkIdrM1UYD0h/pEw95kuOVsYKRET7vvuZ9hE=' 'sha256-lzQFYjA/fDVTCiTFhWoDcRIZf88387LvMfcBjFsEt4g='; worker-src blob:; connect-src 'self' https://harlowe-lighting-feedback.pages.dev/feedback; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Harlowe · Lighting Coach 2.0</title>
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/portrait.jpg" as="image" fetchpriority="high">
@@ -73,7 +73,7 @@ header .brand{width:auto}
 <header><div class="wrap top">
 <div class="brand"><img src="assets/logo.png" alt="Harlowe" id="mark"><span>Lighting Coach</span></div>
 <nav id="tabs"></nav><div class="r tools">
-<button type="button" id="feedback" aria-haspopup="dialog" aria-controls="feedbackDialog">Feedback</button>
+<button type="button" id="feedback" aria-haspopup="dialog" aria-controls="feedbackDialog" disabled>Feedback</button>
 <div class="r tools" id="tools"></div></div></div></header>
 <main class="wrap">
 <div class="intro"><div class="r"><button id="sceneTitle"></button><div id="sub"></div></div><div class="r" id="actions"></div></div>
@@ -7991,11 +7991,17 @@ async function loadPic(source){
  return makePic(can)
  }finally{if(fromFile)URL.revokeObjectURL(url)}
 }
+// The preview can be interactive before the two scripts below have loaded.
+const toolsReady=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
 let modelProgress=null;
 async function autoDepth(){
  let token=++serial;autoBusy=true;depthFail=false;
  if(!basePhoto){autoBusy=false;return}
  updateDepth();
+ if(!window.estimateDepth){
+  await toolsReady;
+  if(token!==serial)return
+ }
  let timer,progress;
  const stalled=new Promise((_,fail)=>{
   progress=event=>{
@@ -8525,6 +8531,14 @@ document.addEventListener('input',e=>{
  if($('spec'+idx))$('spec'+idx).textContent=spec(active());
  queuePaint()
 });
+$('feedback').onclick=async function waitingForFeedback(){
+ this.disabled=true;this.textContent=t('加载中…','Loading…');
+ await toolsReady;
+ this.disabled=false;this.textContent=t('反馈','Feedback');
+ if($('sheet').open)return;
+ if(this.onclick===waitingForFeedback)showFeedback();else this.click()
+};
+$('feedback').disabled=false;
 if(qs.get('demo')==='gold')window.addEventListener('DOMContentLoaded',demoStart);else openScene(state);
 $('feedbackStyle').media='all';
 </script>
