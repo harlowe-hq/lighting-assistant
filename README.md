@@ -1,6 +1,8 @@
 # Harlowe Lighting Assistant
 
-Try a lighting setup on a portrait, a tabletop product or a talking-head scene. Move a light, change its output or direction, then use **Compare** to check the original photo against the preview. **Set up my gear** shows placement for the selected light.
+The [main demo](https://harlowe-hq.github.io/lighting-assistant/) opens Lighting Coach 2.0 with a studio portrait and one Mini II 20W Standard Kit. Move the light, change its output or direction, then choose **Compare** to see the original photo alongside the preview. **Studio** shows where to place each light.
+
+Choose **Scenes** to try a tabletop product, a talking head or one of five jewelry studies. The [gold band study](https://harlowe-hq.github.io/lighting-assistant/?scene=gold&lang=en) uses Blade 5 lights. Previous `coach-2/` links keep their scene, language, variant and reviewer settings. The [earlier assistant](classic.html) remains available.
 
 This prototype uses published light output and an estimate of scene depth. Use the preview to explore relative changes. Confirm exposure, shadows and reflections on set.
 
@@ -16,9 +18,9 @@ If the connection drops, retry the same note to confirm delivery. You can also u
 
 Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local preview](http://127.0.0.1:8000/). No build step or API key is needed.
 
-Sample depth maps ship with the page. On a personal photo, **Quick preview** estimates the subject from color boundaries and position on the device. You can adjust both light targets immediately. A busy background or a subject at the edge may confuse the estimate.
+Sample depth maps ship with the page. For your own shot, choose **Open photo**, select the subject and setup, then choose **Inspect photo**. Switch to **Preview** to adjust the lights immediately. A first estimate uses color boundaries and position. A busy background or a subject at the edge may confuse it.
 
-For more detail, choose **Refine depth** under **Light target**. This downloads about 25 MB once and runs depth estimation in a browser worker. You can keep editing during the download. Later photos in this tab reuse the loaded model. The app does not upload your photos.
+The first personal photo starts a background download of about 25 MB for more detailed depth estimation. Later photos in this tab reuse the model. The app processes photos on your device.
 
 ## Credits
 

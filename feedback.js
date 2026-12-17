@@ -5,6 +5,8 @@
   const share = $('shareFeedback'), copy = $('copyFeedback'), send = $('sendFeedback');
   const name = $('feedbackName'), editor = $('feedbackEditor'), receipt = $('feedbackReceipt');
   const status = $('feedbackStatus'), fallback = $('manualCopy');
+  const coach = $('screen');
+  const notify = coach ? say : toast;
   let spot, context, setup;
   let sending = false, attempt;
   name.value = (new URLSearchParams(location.hash.slice(1)).get('reviewer') || '').slice(0, 60);
@@ -27,6 +29,21 @@
   }
 
   function snapshot() {
+    if (coach) {
+      const mode = page === 'studio' ? sceneView : page === 'review' ? shotMode : view;
+      context = ['Lighting Coach 2.0', nameJ(state.job), userPhoto ? 'Custom photo' : 'Sample', page, mode].join(' · ');
+      $('feedbackContext').textContent = context;
+      setup = [context, ...state.lamps.map((q, i) => [
+        (i + 1) + '. ' + mLong(q.model), spec(q),
+        'horizontal ' + q.azimuth + '°, vertical ' + q.elevation + '°',
+        'aim ' + Math.round(q.x * 100) + '%, ' + Math.round(q.y * 100) + '%'
+      ].join(' · '))].join('\n');
+      const scale = Math.min(1, 800 / Math.max(coach.width, coach.height));
+      canvas.width = Math.max(1, Math.round(coach.width * scale));
+      canvas.height = Math.max(1, Math.round(coach.height * scale));
+      canvas.getContext('2d').drawImage(coach, 0, 0, canvas.width, canvas.height);
+      return;
+    }
     const diagram = !$('diagram').hidden;
     const other = guiding && $('gear').value !== 'model';
     const scene = scenes[sceneId]?.title || 'Custom photo';
@@ -139,7 +156,7 @@
       if (dialog.open) {
         dialog.scrollTop = 0;
         $('feedbackDone').focus();
-      } else toast('Feedback received.');
+      } else notify('Feedback received.');
     } catch {
       if (!navigator.onLine) error = 'You’re offline. Reconnect to send or copy your feedback.';
     } finally {
@@ -150,7 +167,7 @@
         status.classList.add('error');
         status.textContent = error;
         if (dialog.open) status.scrollIntoView({block:'nearest'});
-        else toast(error);
+        else notify(error);
       }
     }
   };
