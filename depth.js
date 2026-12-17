@@ -11,9 +11,11 @@
   async function loadParts() {
     let next = 0, ready = parts.filter(Boolean).length;
     const progress = () => {
+      const percent = Math.floor(100 * ready / parts.length);
+      window.dispatchEvent(new CustomEvent('harlowe:depth-progress', {detail: percent}));
       if (depth?.quick && $('refineDepth')?.disabled) {
         $('refineDepth').textContent = ready === parts.length ? 'Refining depth…' :
-          'Loading model · ' + Math.floor(100 * ready / parts.length) + '%';
+          'Loading model · ' + percent + '%';
       }
     };
     progress();

@@ -3,8 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-X9GTzZ1eM0YrHDtyIRCg4qrGUF0/pcCnFAHuav8KufU=' 'sha256-gZM19/7MUtyDe40JqZeMs/xgdNCkkcGHNIoM79zpwYc=' 'sha256-KImIF++hgHF0FvzsyYfe1l0NsFI8l4WlNPQr8/wgYr4=' 'sha256-Cz0vkFcYHiyv13a1x8VFqy1roagCZWUQ90oJTlPuRYM=' 'sha256-rwzzsQpq1bVQ3DPISduahNdCB8YhSQLyTZAz+Wx7ewg=' 'sha256-BdxeZ0PJKZQCug6poWhKWBfZ28U+JsVY5MG+Z/Zh+cs=' 'sha256-PRRPxU6qhla9S4vAtXhguITForZnALjhkPm4qebUkF0=' 'sha256-thtahqJDmF28u+pN9tG37qWGgn84hfbokdxJ1PDJtQQ=' 'sha256-eqF/FWKP7PXlT0WPE1ctEB+7eo4XCPnQWSdZjjq1oT4=' 'sha256-Hh6k5GqBRgevXoJTrQ98OT+KsP9JcTlajownTGOntzw=' 'sha256-YtulwArUkIdrM1UYD0h/pEw95kuOVsYKRET7vvuZ9hE=' 'sha256-z2c4b+svalzCaCXnHUhbz0cc8Je2irwSLsaOE0o+sg4='; worker-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-X9GTzZ1eM0YrHDtyIRCg4qrGUF0/pcCnFAHuav8KufU=' 'sha256-gZM19/7MUtyDe40JqZeMs/xgdNCkkcGHNIoM79zpwYc=' 'sha256-KImIF++hgHF0FvzsyYfe1l0NsFI8l4WlNPQr8/wgYr4=' 'sha256-Cz0vkFcYHiyv13a1x8VFqy1roagCZWUQ90oJTlPuRYM=' 'sha256-rwzzsQpq1bVQ3DPISduahNdCB8YhSQLyTZAz+Wx7ewg=' 'sha256-BdxeZ0PJKZQCug6poWhKWBfZ28U+JsVY5MG+Z/Zh+cs=' 'sha256-PRRPxU6qhla9S4vAtXhguITForZnALjhkPm4qebUkF0=' 'sha256-T3SD3AEASqaqCmjiIGA5r0ROWzWZleKe17vXoY4U1wA=' 'sha256-eqF/FWKP7PXlT0WPE1ctEB+7eo4XCPnQWSdZjjq1oT4=' 'sha256-Hh6k5GqBRgevXoJTrQ98OT+KsP9JcTlajownTGOntzw=' 'sha256-YtulwArUkIdrM1UYD0h/pEw95kuOVsYKRET7vvuZ9hE=' 'sha256-z2c4b+svalzCaCXnHUhbz0cc8Je2irwSLsaOE0o+sg4='; worker-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Harlowe · Lighting Coach 2.0</title>
+<link rel="preload" href="../assets/maps.js" as="script" fetchpriority="high">
 <link rel="icon" href="../assets/logo.png">
 <style>@font-face{font-family:Caslon;src:url(../assets/caslon.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Source;src:url(../assets/source.ttf) format("truetype");font-weight:200 900;font-display:swap}
@@ -51,6 +52,8 @@ input:not([type=range]),select,textarea{min-width:0;border:1px solid #d8d8d2;bor
 @media(max-width:470px){#monitorBtn{width:24%;top:22%;right:2.8%;border-radius:7px}#above .r{gap:4px}#above button{padding:5px 9px;min-width:30px}#above .sq{width:30px;padding:3px}.hint{max-width:70%}#details .bt{flex-wrap:wrap}.flow{gap:6px}.example{padding:9px 10px}.example button{font-size:14px}}
 @media(max-width:360px){.brand span{display:none}#sceneTitle{font-size:25px}.intro #actions button.solid{font-size:13px;padding:5px 7px}.row{font-size:14px}.seg button{font-size:13px}}
 
+html[lang="zh-CN"] body, .tools [data-do="lang"]{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+.tools [data-do="lang"]{white-space:nowrap;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -7934,22 +7937,34 @@ async function loadPic(source){
  return makePic(can)
  }finally{if(fromFile)URL.revokeObjectURL(url)}
 }
+let modelProgress=null;
 async function autoDepth(){
  let token=++serial;autoBusy=true;depthFail=false;
  if(!basePhoto){autoBusy=false;return}
  updateDepth();
- let timer;
+ let timer,progress;
+ const stalled=new Promise((_,fail)=>{
+  progress=event=>{
+   clearTimeout(timer);
+   timer=setTimeout(()=>fail(Error('timeout')),50000);
+   if(event&&token===serial){modelProgress=event.detail;updateDepth()}
+  };
+  progress();
+ });
+ window.addEventListener('harlowe:depth-progress',progress);
  try{
- let data=await Promise.race([estimateDepth(basePhoto.can),new Promise((_,fail)=>{timer=setTimeout(()=>fail(Error('timeout')),50000)})]);
+ let data=await Promise.race([estimateDepth(basePhoto.can),stalled]);
  if(token!==serial)return;
  depth=surfaces(data);cacheKey=null;
  }catch(e){if(token===serial)depthFail=true}
- finally{clearTimeout(timer);if(token===serial){autoBusy=false;updateDepth();queuePaint(false);if(page==='review'){stageUI();if(cutZone==='subject')renderCheck()}}}
+ finally{window.removeEventListener('harlowe:depth-progress',progress);clearTimeout(timer);if(token===serial){autoBusy=false;updateDepth();queuePaint(false);if(page==='review'){stageUI();if(cutZone==='subject')renderCheck()}}}
 }
 function updateDepth(){
  if($('ai'))$('ai').innerHTML=depthLabel()
 }
-function depthLabel(){return autoBusy?t('AI 正在分层…','Estimating depth…'):depthFail?t('快速分层 · 重试 AI','Quick mode · Retry AI'):depth?.quick?t('快速分层','Quick mask'):t('AI 深度','AI depth')}
+function depthLabel(){
+ if(autoBusy&&modelProgress!==null&&modelProgress<100)return t('快速预览 · AI ','Quick view · AI ')+modelProgress+'%';
+ return autoBusy?t('AI 正在分层…','Estimating depth…'):depthFail?t('快速分层 · 重试 AI','Quick mode · Retry AI'):depth?.quick?t('快速分层','Quick mask'):t('AI 深度','AI depth')}
 function resetPhotos(){showMonitor=true;fieldResult=newField();serial++;autoBusy=false;depthFail=false;cacheKey=null;second=null;reviewNo=0;ack=false;lastMove='';preMove=null;log=[];isPending=false;maskMode=false;showClip=false;userPhoto=false;photoTitle='';cutZone='all';roi=null;shotMode='mix';view='lit';split=.46;historyBack=[];historyNext=[];idx=0;tab='light';scale=1;orbit=-28;pitch=31;sceneView='orbit'}
 async function openScene(s,pic=null,firstPage='preview',label=''){
  let n=++domgen;if(!pic&&!jewel(s.job))pic=await loadPic(scenes[s.job].src);
@@ -8449,5 +8464,5 @@ document.addEventListener('input',e=>{
 });
 if(qs.get('demo')==='gold')window.addEventListener('DOMContentLoaded',demoStart);else openScene(state);
 </script>
-<script src="../depth.js?coach=2"></script>
+<script src="../depth.js?coach=2.0.1"></script>
 </body></html>
