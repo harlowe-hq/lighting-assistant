@@ -9,7 +9,13 @@
   const notify = coach ? say : toast;
   let spot, context, setup;
   let sending = false, attempt;
-  name.value = (new URLSearchParams(location.hash.slice(1)).get('reviewer') || '').slice(0, 60);
+  function prefillReviewer() {
+    name.value = (new URLSearchParams(location.hash.slice(1)).get('reviewer') || '').slice(0, 60);
+  }
+  prefillReviewer();
+  window.addEventListener('hashchange', prefillReviewer);
+  // Keep a typed name or an explicitly cleared field when switching links.
+  name.addEventListener('input', () => window.removeEventListener('hashchange', prefillReviewer), {once:true});
   if (location.origin !== 'https://harlowe-hq.github.io') {
     send.hidden = true;
     $('feedbackPrivacy').textContent = 'Copy or share your feedback here. Direct submission is available on the online demo.';
