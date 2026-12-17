@@ -11,7 +11,7 @@
   async function loadParts() {
     let next = 0, ready = parts.filter(Boolean).length;
     const progress = () => {
-      if (depth?.quick && $('refineDepth').disabled) {
+      if (depth?.quick && $('refineDepth')?.disabled) {
         $('refineDepth').textContent = ready === parts.length ? 'Refining depth…' :
           'Loading model · ' + Math.floor(100 * ready / parts.length) + '%';
       }
