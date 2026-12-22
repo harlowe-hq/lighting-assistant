@@ -1,0 +1,10 @@
+The gold band, ceramic still life and studio equipment are procedural models for this demo.
+The portrait study uses Marble Bust 01 by Rico Cilliers, via Poly Haven (CC0 1.0).
+https://polyhaven.com/a/marble_bust_01
+https://creativecommons.org/publicdomain/zero/1.0/
+marble.bin uses the original glTF 1k geometry. The color, OpenGL normal and AO maps are from the same model.
+The product photos and typefaces are credited in ../assets/credits.txt.
+
+The 3D study uses relative lighting. It does not certify physical product appearance or camera exposure.
+White-light output samples and compatible controls come from the linked Harlowe product pages.
+Effective apertures, falloff, shadow softness, RGB brightness, bounce and dimmer response are approximate.
