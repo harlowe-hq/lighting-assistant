@@ -80,5 +80,5 @@ const studioLights = (() => {
     const level = light.on ? centre * light.power / 100 : 0;
     return {shape, w, h, beam, center: level, color: color(light), position: position(light)};
   }
-  return {models, emitters, title, range, position, lamp, changeModel, profile, color};
+  return {limit:6, models, emitters, title, range, position, lamp, changeModel, profile, color};
 })();

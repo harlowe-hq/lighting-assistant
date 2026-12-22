@@ -34,11 +34,11 @@ uniform vec3 eye;
 uniform int scene;
 uniform vec2 stage;
 uniform vec2 resolution;
-uniform vec3 lampPos[3];
-uniform vec3 energy[3];
-uniform vec4 face[3];  // half width, half height, tan(half beam), round
-uniform mat4 shadowMatrix[3];
-uniform sampler2DShadow map0, map1, map2;
+uniform vec3 lampPos[6];
+uniform vec3 energy[6];
+uniform vec4 face[6];  // half width, half height, tan(half beam), round
+uniform mat4 shadowMatrix[6];
+uniform sampler2DShadow map0, map1, map2, map3, map4, map5;
 uniform sampler2D labelMap, stoneColor, stoneNormal, stoneAO;
 
 float sat(float f) {return clamp(f,0.,1.);}
@@ -103,7 +103,10 @@ float occlusion(int i,vec3 n,vec3 light,float dist,vec3 px,vec3 py) {
     vec3 uv=vec3(at.xy+offset,at.z+dot(offset,slope)-.00054);
     if (i==0) sum+=texture(map0,uv);
     else if(i==1) sum+=texture(map1,uv);
-    else sum+=texture(map2,uv);
+    else if(i==2) sum+=texture(map2,uv);
+    else if(i==3) sum+=texture(map3,uv);
+    else if(i==4) sum+=texture(map4,uv);
+    else sum+=texture(map5,uv);
     dir=mat2(-.73737,.67549,-.67549,-.73737)*dir;
   }
   return sum/16.;
@@ -195,7 +198,7 @@ void main(){
     float halo=exp(-.7*dot(p.xy,p.xy));
     c+=albedo*(kind==7 ? .18*halo : .056)*ao;
   }
-  for(int i=0; i<3; i++){
+  for(int i=0; i<6; i++){
     if (energy[i].x+energy[i].y+energy[i].z<=0.) continue;
     vec3 delta=lampPos[i]-P;
     float d=length(delta);

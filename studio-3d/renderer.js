@@ -70,9 +70,9 @@ const studioGPU = (() => {
     const gl=context(canvas), maps=[], objects={};
     const main=program(gl,shotVertex,shotFragment);
     const depth=program(gl,shotVertex,'#version 300 es\nprecision highp float; void main(){}');
-    const resolution=768;
+    const resolution=768, limit=studioLights.limit;
     gl.useProgram(main.p);
-    for(let i=0;i<3;i++) {
+    for(let i=0;i<limit;i++) {
       const tex=gl.createTexture(), fbo=gl.createFramebuffer();
       gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex);
       gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,resolution,resolution);
@@ -90,11 +90,11 @@ const studioGPU = (() => {
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     const textures=['labelMap','stoneColor','stoneNormal','stoneAO'].map((key,i)=>{
-      gl.uniform1i(main.u[key],3+i);
+      gl.uniform1i(main.u[key],limit+i);
       return gl.createTexture();
     });
     function upload(i,img) {
-      gl.activeTexture(gl.TEXTURE0+3+i);
+      gl.activeTexture(gl.TEXTURE0+limit+i);
       gl.bindTexture(gl.TEXTURE_2D,textures[i]);
       if(img) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
       else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([220,220,220,255]));
@@ -120,7 +120,7 @@ const studioGPU = (() => {
       gl.useProgram(depth.p);
       gl.viewport(0,0,resolution,resolution);
       gl.uniform2fv(depth.u.spin,spin);
-      for(let i=0; i<3; i++) {
+      for(let i=0; i<limit; i++) {
         const light=lights[i];
         if (!light?.on) {
           positions.push(0,0,1); colors.push(0,0,0); shapes.push(1,1,1,0); matrices.push(...view);
