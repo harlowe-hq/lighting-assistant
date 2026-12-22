@@ -59,7 +59,7 @@ const studioGPU = (() => {
   });
   const marbleFiles = ['marble-color.jpg','marble-normal.jpg','marble-ao.jpg'];
   async function marbleAsset() {
-    const src=window.studioAsset || (name=>name);
+    const src=window.studioAsset || (name=>'studio-3d/'+name);
     const response=await fetch(src('marble.bin'));
     if(!response.ok) throw Error('Cannot load marble mesh');
     const [bytes,...images]=await Promise.all([response.arrayBuffer(),...marbleFiles.map(f=>loadImage(src(f)))]);
@@ -109,11 +109,14 @@ const studioGPU = (() => {
       objects[key]=geometry(gl,subject(key,asset?.bytes));
       if(key==='bust') asset.images.forEach((img,i)=>upload(i+1,img));
     }
-    function draw(key,rotation,lights,w,h) {
+    function draw(key,rotation,lights,w,h,usableHeight=0) {
       const mesh=objects[key], scene=scenes[key], size=scene.size;
       if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h}
       const focus=[0,key==='bust'?3.3:0,0], cam=add(focus,pitch([0,0,5.7*size],-scene.tilt*rad));
-      const view=camera(cam,focus,scene.span*Math.max(1,.88*h/w),w/h,.1*size,26*size);
+      const scale = scene.span * Math.max(1,.88*h/w);
+      const fit=usableHeight && key!=='bust' ? Math.min(1,(usableHeight-96)/(.77*usableHeight)) : 1;
+      const view=camera(cam,focus,scale/Math.max(.68,fit),w/h,.1*size,26*size);
+      if(usableHeight && key!=='bust') for(let i=0;i<16;i+=4) view[i+1]+=view[i+3]*14/usableHeight;
       const angle=rotation*rad, spin=[Math.cos(angle),Math.sin(angle)];
       gl.bindVertexArray(mesh.vao);
       const positions=[], colors=[], shapes=[], matrices=[];

@@ -125,8 +125,9 @@ function studioRig(canvas) {
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
     const scene=scenes[key], aspect=w/h;
     const target=[0,tilt>65?-.05:.192,0];
-    const pos=add(target,turn(pitch([0,0,9],-tilt*rad),yaw*rad));
-    const span=tilt>65 ? 3.57 : Math.max(2.85,4.54/aspect);
+    const eyeDistance=9;
+    const pos=add(target,turn(pitch([0,0,eyeDistance],-tilt*rad),yaw*rad));
+    const span=tilt>65 ? 4.14 : Math.max(2.85,4.54/aspect);
     const view=camera(pos,target,span,aspect,.15,48);
     const projectToView=v=>project(view,v);
     const pads=key==='ring'?[.031,.096,.082]:key==='bottle'?[.416,.232,.135]:[.081,.087,.103];
@@ -142,7 +143,11 @@ function studioRig(canvas) {
       const strength=l.on?.36+.64*Math.sqrt(l.power/100):0;
       const led=mul(studioLights.color(l),strength);
       dots.push(center[0],center[2],Number(active===i),1);colors.push(...led);
-      return {at,z,center,led,screen:projectToView(at),foot:projectToView([center[0],floor,center[2]])};
+      // Project the orbit center at this lamp's height. Undo the foreshortening
+      // of its horizontal plane so dragging stays aligned after orbiting the view.
+      const pivot=projectToView([0,at[1],0]), sin=Math.sin(tilt*rad), dy=at[1]-target[1];
+      const squash=(eyeDistance*sin-dy)/(eyeDistance-dy*sin);
+      return {at,z,center,led,pivot,squash,screen:projectToView(at),foot:projectToView([center[0],floor,center[2]])};
     });
     while(dots.length<4*studioLights.limit){dots.push(0,0,0,0);colors.push(0,0,0)}
     gl.useProgram(p);gl.viewport(0,0,w,h);

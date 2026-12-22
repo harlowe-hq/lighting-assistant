@@ -35,6 +35,11 @@
   }
 
   function snapshot() {
+    if ($('shot') && typeof window.studioReview === 'function') {
+      ({context, setup} = window.studioReview(canvas));
+      $('feedbackContext').textContent = context;
+      return;
+    }
     if (coach) {
       const mode = page === 'studio' ? sceneView : page === 'review' ? shotMode : view;
       context = ['Lighting Coach 2.0', nameJ(state.job), userPhoto ? 'Custom photo' : 'Sample', page, mode].join(' · ');
