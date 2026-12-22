@@ -81,7 +81,7 @@ h1{margin-right:auto}
   pointer-events:auto;transform:translate(-50%,-50%);border-radius:50%;width:44px;min-height:44px;
   cursor:grab;touch-action:none;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums
 }
-.pin i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;color:white;background:#19201edd;border:1px solid #fffc;box-shadow:0 0 0 3px #17221d44}
+.pin i{pointer-events:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;color:white;background:#19201edd;border:1px solid #fffc;box-shadow:0 0 0 3px #17221d44}
 .pin[aria-pressed=true] i{background:var(--gold);color:#251c13;border-color:#ffe8cc;box-shadow:0 0 0 4px #c2935040,0 1px 12px #0004}
 .pin.off i{border-style:dashed}
 .pin.dragging{cursor:grabbing}
@@ -89,8 +89,9 @@ h1{margin-right:auto}
 #baseline{pointer-events:none;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 #split{position:absolute;inset:0;z-index:3;pointer-events:none}
 #divider{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize;pointer-events:auto;touch-action:pan-y}
-.seam{position:absolute;height:100%;width:2px;left:var(--split);top:0;transform:translateX(-50%);background:#fff;box-shadow:0 0 5px #1116}
-.seam span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#212420;border-radius:50%;width:40px;height:40px;background:#fff;box-shadow:0 1px 12px #1113}
+.seam{position:absolute;inset:0}
+.seam:before{content:"";position:absolute;height:100%;width:2px;left:var(--split);top:0;transform:translateX(-50%);background:#fff;box-shadow:0 0 5px #1116}
+.seam span{position:absolute;left:clamp(23px,var(--split),100% - 23px);top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#212420;border-radius:50%;width:40px;height:40px;background:#fff;box-shadow:0 1px 12px #1113}
 .seam svg{width:24px;height:24px}
 #split:focus-within .seam span{outline:3px solid var(--gold)}
 #refText,#liveText{position:absolute;max-width:43%;top:19%;font-size:14px;background:#17211ebb;border-radius:5px;padding:5px 9px;line-height:1.18;overflow-wrap:anywhere}

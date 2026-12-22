@@ -73,21 +73,31 @@ function toast(text) {
   }
   function markers() {
     const box=$('diagram'),w=box.clientWidth,h=box.clientHeight,placed=[];
-    const markers=$('pins').children;
+    const markers=$('pins').children, bounds=box.getBoundingClientRect();
+    const reserved=Array.from(box.querySelectorAll('.planHead > *, #moveHint'),el=>el.getBoundingClientRect()).filter(r=>r.width);
     plan.marks.forEach(({screen},i)=>{
       const ax=screen[0]*w,ay=screen[1]*h;
       const button=markers[2*i+1],leader=markers[2*i];
       const left=ax<w*.5, offset=left?-1:1;
       let best=-Infinity,x=0,y=0;
       // Keep handles inside the frame and separate even if two fixtures coincide.
-      for(const [dx,dy] of [[52,0],[43,30],[45,-31],[0,54],[0,-55],[-50,0],[75,13],[-65,38],[77,57],[-79,-18],[0,89]]) {
-        const a=clamp(ax+dx*offset,22,w-22),b=clamp(ay+dy,22,h-23);
+      function tryPosition(a,b) {
         const dist=Math.hypot(a-ax,b-ay);
         const collision=placed.some(p=>Math.hypot(p[0]-a,p[1]-b)<43);
         const overlap=plan.marks.some(({screen:s})=>Math.hypot(s[0]*w-a,s[1]*h-b)<35);
-        const edge=b<58&&(a<128||a>w-124)||b>h-34&&a>w-156;
-        const score=-(collision?800:0)-(edge?400:0)-(overlap?150:0)-Math.abs(dist-52)-Math.abs(dy)*.12;
+        const edge=reserved.some(r=>a+24>r.left-bounds.left && a-24<r.right-bounds.left &&
+          b+24>r.top-bounds.top && b-24<r.bottom-bounds.top);
+        const subject=Math.hypot(a-plan.origin[0]*w,b-plan.origin[1]*h)<40;
+        const score=-(collision?800:0)-(edge?400:0)-(overlap?150:0)-(subject?80:0)
+          -((a-ax)*offset<0?16:0)-Math.abs(dist-52)-Math.abs(b-ay)*.12;
         if(score>best){best=score;x=a;y=b}
+      }
+      for(const [dx,dy] of [[52,0],[50,17],[43,30],[45,-31],[0,54],[0,-55],[-50,0],[75,13],[-65,38],[77,57],[-79,-18],[0,89]]) {
+        tryPosition(clamp(ax+dx*offset,22,w-22),clamp(ay+dy,22,h-23));
+      }
+      // A crowded phone layout may need a longer leader to clear the controls.
+      if(best<=-400) {
+        for(let b=23;b<=h-22;b+=12)for(let a=23;a<=w-22;a+=12)tryPosition(a,b);
       }
       placed.push([x,y]);
       button.style.left=x+'px';button.style.top=y+'px';
